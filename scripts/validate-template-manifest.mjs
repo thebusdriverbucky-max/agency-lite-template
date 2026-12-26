@@ -106,27 +106,15 @@ function scanDirectory(directory) {
 
 scanDirectory(root);
 
-if (
-  manifestNames.size !== 2 ||
-  !manifestNames.has("LICENSE_KEY") ||
-  !manifestNames.has("ADMIN_JWT_SECRET")
-) {
-  fail(
-    "Agency Lite must expose only LICENSE_KEY and optional ADMIN_JWT_SECRET",
-  );
+if (manifestNames.size !== 1 || !manifestNames.has("LICENSE_KEY")) {
+  fail("Agency Lite must expose only LICENSE_KEY");
 }
 for (const name of directRuntimeNames) {
   if (!manifestNames.has(name))
     fail(`runtime ENV ${name} is missing from the manifest`);
 }
-const licenseKey = manifest.environment.find(
-  (entry) => entry.name === "LICENSE_KEY",
-);
-const adminSecret = manifest.environment.find(
-  (entry) => entry.name === "ADMIN_JWT_SECRET",
-);
-if (licenseKey.required !== true || adminSecret.required !== false) {
-  fail("Agency Lite required/optional ENV classification is incorrect");
+if (manifest.environment[0].required !== true) {
+  fail("LICENSE_KEY must be required");
 }
 if (manifest.runtime?.database !== null || manifest.payments !== null) {
   fail("Agency Lite must not declare a database or payments");
@@ -144,5 +132,5 @@ if (
 }
 
 console.log(
-  "Template manifest is valid (2 deployment variables, no database).",
+  "Template manifest is valid (1 deployment variable, no database).",
 );

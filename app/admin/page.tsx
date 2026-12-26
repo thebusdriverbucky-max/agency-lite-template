@@ -1,5 +1,5 @@
 import { cookies } from 'next/headers';
-import { verifyAdminSession, ADMIN_SESSION_COOKIE_NAME } from '@/lib/license';
+import { verifyAdminSession, ADMIN_SESSION_COOKIE_NAME } from '@/lib/admin-session';
 import LoginForm from './LoginForm';
 import AdminPanel from './AdminPanel';
 

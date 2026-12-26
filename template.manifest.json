@@ -30,22 +30,10 @@
       "secret": true,
       "scope": "server",
       "valueGroup": null,
-      "description": "Buyer license key supplied after purchase; this is the only required deployment variable.",
+      "description": "License key from the email after the purchase. It opens the site and its admin panel; there is no other deployment variable.",
       "providerDocsUrl": null,
       "validation": { "type": "string", "minLength": 1 },
       "defaultAvailable": false
-    },
-    {
-      "name": "ADMIN_JWT_SECRET",
-      "required": false,
-      "feature": "admin-secret-override",
-      "secret": true,
-      "scope": "server",
-      "valueGroup": null,
-      "description": "Advanced optional override for signing admin session JWTs; the bundled license verification secret remains the default.",
-      "providerDocsUrl": null,
-      "validation": { "type": "string", "minLength": 32 },
-      "defaultAvailable": true
     }
   ],
   "aliases": [],

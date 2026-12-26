@@ -1,5 +1,5 @@
 import { cookies } from 'next/headers';
-import { verifyAdminSession, ADMIN_SESSION_COOKIE_NAME } from '@/lib/license';
+import { verifyAdminSession, ADMIN_SESSION_COOKIE_NAME } from '@/lib/admin-session';
 
 export async function GET() {
   const cookieStore = await cookies();

@@ -24,6 +24,7 @@ jobs:
       - run: npm ci
       - run: npm run manifest:validate
       - run: npm run content:validate
+      - run: npm test
       - run: npx tsc --noEmit --incremental false
       - run: npm run lint
       - name: Production build without database or provider setup

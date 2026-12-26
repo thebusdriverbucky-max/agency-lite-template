@@ -77,13 +77,12 @@ policy or adding third-party scripts.
 
 ## License Configuration
 
-Agency Lite requires exactly one environment variable for a normal deployment:
-`LICENSE_KEY`, supplied after purchase. The license server URL, product identifier,
-and verification secret are bundled with this product and do not need buyer setup.
+Agency Lite needs exactly one environment variable: `LICENSE_KEY`. It arrives by
+email right after the purchase. The same key opens the admin panel at `/admin`.
 
-`ADMIN_JWT_SECRET` is an advanced optional override for admin-session signing. Leave
-it unset to reuse the bundled signing fallback; setting it is not part of the normal
-one-variable deployment flow.
+The site checks the key with our license server about once an hour. If the
+server cannot be reached, the site keeps working. Without a valid key visitors
+see the page "License Required" instead of the site.
 
 ## Customizing your site
 

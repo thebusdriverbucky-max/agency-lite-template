@@ -16,7 +16,7 @@
     "content:generate": "node scripts/generate-content-validators.mjs",
     "content:check": "node scripts/generate-content-validators.mjs --check",
     "content:validate": "node scripts/validate-content.mjs",
-    "test": "node --test scripts/content-regression.test.mjs"
+    "test": "node --test scripts/*.test.mjs"
   },
   "dependencies": {
     "ajv": "^8.20.0",

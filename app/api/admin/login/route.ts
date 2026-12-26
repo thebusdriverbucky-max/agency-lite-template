@@ -1,10 +1,10 @@
 import { cookies } from 'next/headers';
 import {
-  validateLicenseKey,
-  signAdminSession,
+  ADMIN_KEY,
   ADMIN_SESSION_COOKIE_NAME,
   ADMIN_SESSION_MAX_AGE,
-} from '@/lib/license';
+  signAdminSession,
+} from '@/lib/admin-session';
 
 export async function POST(request: Request) {
   let body: { licenseKey?: unknown };
@@ -21,10 +21,12 @@ export async function POST(request: Request) {
     return Response.json({ error: 'License key is required' }, { status: 400 });
   }
 
-  const isValid = await validateLicenseKey(licenseKey);
+  if (!ADMIN_KEY) {
+    return Response.json({ error: 'Add LICENSE_KEY to the environment variables of this site first' }, { status: 500 });
+  }
 
-  if (!isValid) {
-    return Response.json({ error: 'Invalid or inactive license key' }, { status: 401 });
+  if (licenseKey !== ADMIN_KEY) {
+    return Response.json({ error: 'Invalid license key' }, { status: 401 });
   }
 
   const token = await signAdminSession();
