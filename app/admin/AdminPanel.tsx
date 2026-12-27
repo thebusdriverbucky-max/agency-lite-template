@@ -89,7 +89,9 @@ export default function AdminPanel() {
   }, []);
 
   useEffect(() => {
-    if (settings && !config && !work && loadState.kind !== "loading") {
+    // Only the first load starts by itself. After an error the owner decides,
+    // otherwise a wrong token would be sent to GitHub again and again.
+    if (settings && !config && !work && loadState.kind === "idle") {
       const timer = setTimeout(() => {
         void loadContent(settings);
       }, 0);
