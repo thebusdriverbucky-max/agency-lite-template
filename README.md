@@ -84,6 +84,10 @@ The site checks the key with our license server about once an hour. If the
 server cannot be reached, the site keeps working. Without a valid key visitors
 see the page "License Required" instead of the site.
 
+A license covers one domain: the first real one you connect in Vercel. Test
+addresses such as `localhost` and `*.vercel.app` do not count. Write to
+support@ownyourwebsite.app to move the license to another domain.
+
 ## Customizing your site
 
 **All content is in the `content/` folder — no code required.**

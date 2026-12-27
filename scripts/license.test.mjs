@@ -44,6 +44,7 @@ const settle = () => new Promise((done) => setImmediate(done));
 let starts = 0;
 function start(path, key) {
   process.env.LICENSE_KEY = key;
+  process.env.VERCEL_PROJECT_PRODUCTION_URL = 'www.client.test';
   return import(`../${path}?start=${starts += 1}`);
 }
 
@@ -76,7 +77,7 @@ test('without a key the site is closed and nobody is asked', async () => {
 test('a good license is asked about once an hour, and nobody waits for the renewal', async () => {
   const site = await startSite(yes);
   assert.equal((await site.visit()).opened, true);
-  assert.deepEqual(site.questions, [{ url: 'https://license-server-phi-eight.vercel.app/api/validate', key: 'my-key', product: PRODUCT }]);
+  assert.deepEqual(site.questions, [{ url: 'https://license-server-phi-eight.vercel.app/api/validate', key: 'my-key', product: PRODUCT, domain: 'www.client.test' }]);
 
   mock.timers.tick(59 * MINUTE);
   await site.visit();

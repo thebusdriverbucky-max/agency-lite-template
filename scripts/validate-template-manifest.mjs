@@ -110,7 +110,8 @@ if (manifestNames.size !== 1 || !manifestNames.has("LICENSE_KEY")) {
   fail("Agency Lite must expose only LICENSE_KEY");
 }
 for (const name of directRuntimeNames) {
-  if (!manifestNames.has(name))
+  // Vercel sets this one itself, the buyer never does.
+  if (!manifestNames.has(name) && name !== "VERCEL_PROJECT_PRODUCTION_URL")
     fail(`runtime ENV ${name} is missing from the manifest`);
 }
 if (manifest.environment[0].required !== true) {
