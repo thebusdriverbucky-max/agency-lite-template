@@ -9,7 +9,11 @@ export default function LicenseRequiredPage() {
           <p className="text-zinc-400 text-lg">
             This website requires a valid license key to operate.
             If you are the site owner, please configure your license key in the environment variables.
-            A license covers one domain: contact us to move it.
+            A license covers one domain: write to{" "}
+            <a href="mailto:support@ownyourwebsite.app" className="text-white underline">
+              support@ownyourwebsite.app
+            </a>{" "}
+            to move it.
           </p>
         </div>
         <div className="pt-4 border-t border-zinc-800">
