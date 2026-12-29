@@ -3,7 +3,7 @@ import Footer from '@/components/layout/Footer';
 import config from '@/content/config.json';
 
 export const metadata = {
-  title: `${config.privacyPolicy?.title || 'Privacy Policy'} | ${config.site.name}`,
+  title: config.privacyPolicy?.title || 'Privacy Policy',
   description: config.site.description,
 };
 
